@@ -1,0 +1,477 @@
+{
+  "release": "VASR#1",
+  "created": "2026-10-29",
+  "file_count": 94,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 169,
+      "sha256": "140a94c0e20273a96bc2e2daa09fdc4abcdd6a2d2ad591f3c7fd5409fa6fc7a2"
+    },
+    {
+      "path": "assets/agents/cards/Astra.png",
+      "bytes": 130070,
+      "sha256": "868223d764ed3ff19b799bbb8c364968b588383beae4c2fdf15abc132a452cd6"
+    },
+    {
+      "path": "assets/agents/cards/Breach.png",
+      "bytes": 150356,
+      "sha256": "a5390f1086233a00c2c3c77a79563ed8fa4f8711dabb342525d43c4614f547b1"
+    },
+    {
+      "path": "assets/agents/cards/Brimstone.png",
+      "bytes": 117498,
+      "sha256": "387f24114b7fbdd50cc57e3afe8b7128647cca1d8cb8a1e2c9c12430b64ba6aa"
+    },
+    {
+      "path": "assets/agents/cards/Chamber.png",
+      "bytes": 96437,
+      "sha256": "011c6f0cc9fce588443bff3bcb4a945878b368989e5192afa242723f8a560bf9"
+    },
+    {
+      "path": "assets/agents/cards/Clove.png",
+      "bytes": 126065,
+      "sha256": "265f65157e5a07c7c9040e65754cdddbb7759046b19ffeac0749f8e6aee6a4fb"
+    },
+    {
+      "path": "assets/agents/cards/Cypher.png",
+      "bytes": 98064,
+      "sha256": "81579407fc90803cbf9e1ee008f0f703937688802bf52d30bd1eb9365f31ebab"
+    },
+    {
+      "path": "assets/agents/cards/Deadlock.png",
+      "bytes": 112302,
+      "sha256": "8db960c1e4b30694a83396595e2f2c187bc9a4a791c60627da772296c8903b2b"
+    },
+    {
+      "path": "assets/agents/cards/Fade.png",
+      "bytes": 82364,
+      "sha256": "d12d99e5d1af54aaab9b82137e68000080c9ad9f151b6d33a9b1873e995e0fb4"
+    },
+    {
+      "path": "assets/agents/cards/Gekko.png",
+      "bytes": 127943,
+      "sha256": "162e87c258b574cb939df2e49a7b51a0c0755f278fac96b8f9eddc59c8e7a86e"
+    },
+    {
+      "path": "assets/agents/cards/Harbor.png",
+      "bytes": 111906,
+      "sha256": "2ddf73a25942669da38b49bb75c387d0c3bb1e5d7bc2980aae3270954da3ee6d"
+    },
+    {
+      "path": "assets/agents/cards/Iso.png",
+      "bytes": 165591,
+      "sha256": "b273338eeef0b379ad272bec0d36c19fae69e17287188a86398a8b8e4361f238"
+    },
+    {
+      "path": "assets/agents/cards/Jett.png",
+      "bytes": 86533,
+      "sha256": "b0e00db3495a5af35c7aa35a660882bf5a6ad0a8fe74b5d6fda892d05b24be47"
+    },
+    {
+      "path": "assets/agents/cards/KAYO.png",
+      "bytes": 149980,
+      "sha256": "84184982302013aade7f29e94890c239d640ef35780383766a4808c3a18f7934"
+    },
+    {
+      "path": "assets/agents/cards/Killjoy.png",
+      "bytes": 150179,
+      "sha256": "e8a6c67966831df6b10ced0d30ef23669e883fb92e7c0448f0ea2f5d7b88569e"
+    },
+    {
+      "path": "assets/agents/cards/Miks.png",
+      "bytes": 112900,
+      "sha256": "bcb5b2361137935041222d38b68e04a7d5e332db1104f86ab3bdf2ab47b4f51b"
+    },
+    {
+      "path": "assets/agents/cards/Neon.png",
+      "bytes": 120777,
+      "sha256": "5ad044cfeac0a176ae1b05fec747fb480617dc3252d8f9898219b7f167f8d0e8"
+    },
+    {
+      "path": "assets/agents/cards/Omen.png",
+      "bytes": 157366,
+      "sha256": "1eb10920e063eed16fbb9b3d359c67a523132f36a80f1ad0c08e6ff2f4da1fbf"
+    },
+    {
+      "path": "assets/agents/cards/Phoenix.png",
+      "bytes": 118971,
+      "sha256": "83e3a46289a71179905798c84c3df15740180b6d9b087d701ef15d7b1dbf7cb2"
+    },
+    {
+      "path": "assets/agents/cards/Raze.png",
+      "bytes": 118007,
+      "sha256": "0e3753a8e346559e0887fe345e28bbf4fb71ee17b05cdebed7fa6b933427ce5c"
+    },
+    {
+      "path": "assets/agents/cards/Reyna.png",
+      "bytes": 99035,
+      "sha256": "fcea8375307017343f3357753c21a30a828b9981026a4793b8ce8f7371f90152"
+    },
+    {
+      "path": "assets/agents/cards/Sage.png",
+      "bytes": 119460,
+      "sha256": "303b6cf8f53292a908543efe87318170d7bfe528cc2045f5125c1937e1b439a9"
+    },
+    {
+      "path": "assets/agents/cards/Skye.png",
+      "bytes": 185789,
+      "sha256": "7a75672d80cd17bb444f7871464fc1c02eb2075b349705fda05925f168e1486b"
+    },
+    {
+      "path": "assets/agents/cards/Sova.png",
+      "bytes": 107395,
+      "sha256": "cdca751335905567728ff0a9c357006c2d05aeeb4039005a7279d4c30c520465"
+    },
+    {
+      "path": "assets/agents/cards/Tejo.png",
+      "bytes": 107305,
+      "sha256": "ffd391ab391f1ce3b5929e0aff05eb4ebff4b99bf089e5664bf5006a4555f998"
+    },
+    {
+      "path": "assets/agents/cards/Veto.png",
+      "bytes": 143948,
+      "sha256": "74529a472cf76ce4758180ead027b818081889ec8033bbc9524c0de63bef5493"
+    },
+    {
+      "path": "assets/agents/cards/Viper.png",
+      "bytes": 128916,
+      "sha256": "1ab0f0d579224328c2517173a6ae8ba6f40b95191857d6df627205537edb1b4c"
+    },
+    {
+      "path": "assets/agents/cards/Vyse.png",
+      "bytes": 128149,
+      "sha256": "33b78828e090ff9b1ba1168649a732520a5ff55810ab7a8dc7e8ba69816467dc"
+    },
+    {
+      "path": "assets/agents/cards/Waylay.png",
+      "bytes": 115802,
+      "sha256": "2e36f86fd1b92b1010b9c7c11404f32b7ff16c7942f75eee8a13b37cf9ae2eac"
+    },
+    {
+      "path": "assets/agents/cards/Yoru.png",
+      "bytes": 155193,
+      "sha256": "6ff5fb4b3beca6a4fa6073e651faff843972515890ffac4fa5653f3c8b6f180c"
+    },
+    {
+      "path": "build.ps1",
+      "bytes": 647,
+      "sha256": "37707fceb11285c3db430ca99a3ebb5aed9302ce4bcef29c182b34d51381d583"
+    },
+    {
+      "path": "config.json",
+      "bytes": 101,
+      "sha256": "d9031386da7c8b28eabcc4ba481b2a4fe1a9086c17c815884fbdedd429812b56"
+    },
+    {
+      "path": "core/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "core/color.py",
+      "bytes": 14094,
+      "sha256": "fa166f6c1c0e4ab094fb1eff7137722c65a35960f0f005f470e2000689f9b377"
+    },
+    {
+      "path": "core/config.py",
+      "bytes": 996,
+      "sha256": "cf13f6bb1e400e07cc469d900e0c28d8fac635e40d46f2ae440f6b675a8a34e5"
+    },
+    {
+      "path": "core/desktop_color.py",
+      "bytes": 7126,
+      "sha256": "82705c01e6550b8ba24f546f0f362614e6b7b08a8a75a0023c9587ca147bf086"
+    },
+    {
+      "path": "core/display.py",
+      "bytes": 3515,
+      "sha256": "719c5233966b671ece33a46c484596f83829d5dafc072874a31c18d050d28431"
+    },
+    {
+      "path": "core/instalock.py",
+      "bytes": 14458,
+      "sha256": "e47a0426fc68d4018529c8dae2914d4951c42a442d84fff3fabc8fff2a658797"
+    },
+    {
+      "path": "core/instalock_controller.py",
+      "bytes": 2107,
+      "sha256": "3eab7b005be274232006c14c236f139ba0620f77330e2914682d45572d564b60"
+    },
+    {
+      "path": "core/instance.py",
+      "bytes": 1867,
+      "sha256": "de81eddb56fedb5f238c1b6e3d895c2d7b5cd0734a991a8c860fb6d0c6644b3e"
+    },
+    {
+      "path": "core/music_overlay.py",
+      "bytes": 4438,
+      "sha256": "2c4aa3ff7bc17fcc89e5c27fa7a68cae11b625c15eb3361b4f0bf9cf314b58a9"
+    },
+    {
+      "path": "core/optimizer.py",
+      "bytes": 3599,
+      "sha256": "4606bf9f4fb21fc6a6acc19489b200e5eb9a93aa3077a33fcfb8e201f94deca9"
+    },
+    {
+      "path": "core/resources.py",
+      "bytes": 246,
+      "sha256": "0edb846a1a98bd447671e41fe4b7e26522676a324daba4a77e5dbb2e3da055b7"
+    },
+    {
+      "path": "KIEM_TRA.md",
+      "bytes": 3831,
+      "sha256": "911d1c3b7fa5f5f08d1ceb64eb60c56bad824ba22aabc3596603fce170c510f3"
+    },
+    {
+      "path": "main.py",
+      "bytes": 1243,
+      "sha256": "b6db5f43b1e5614b640f80c9d79bb68f75808d0d61d077ec46bcdc2e4165327b"
+    },
+    {
+      "path": "music-overlay/AppVolume.cs",
+      "bytes": 6411,
+      "sha256": "11677c45da0e8a41bdc0d1d72e9a975b6c18bbcb27c30eeb4a87fd81795748a5"
+    },
+    {
+      "path": "music-overlay/MusicOverlay.csproj",
+      "bytes": 371,
+      "sha256": "2b408fec164c8a2db7a0ce7b42871daba983512127c7226f0b0ded2a10800bf8"
+    },
+    {
+      "path": "music-overlay/obj/Debug/net10.0-windows10.0.19041.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.cs",
+      "bytes": 200,
+      "sha256": "93d67476196ebfc80d1d7d8844b91146cfd678d105f5ce635eb900ca40610c9b"
+    },
+    {
+      "path": "music-overlay/obj/Debug/net10.0-windows10.0.19041.0/MusicOverlay.AssemblyInfo.cs",
+      "bytes": 1146,
+      "sha256": "2dd9300a7fc6d13af631b00c85c6cf4c668427f470882bf632202a158d751ec4"
+    },
+    {
+      "path": "music-overlay/obj/Debug/net10.0-windows10.0.19041.0/MusicOverlay.AssemblyInfoInputs.cache",
+      "bytes": 66,
+      "sha256": "573de6ed97d4351123b51e526eead0d3780f7446de27b081227fc69033edf3d5"
+    },
+    {
+      "path": "music-overlay/obj/Debug/net10.0-windows10.0.19041.0/MusicOverlay.assets.cache",
+      "bytes": 322,
+      "sha256": "c326a97b5caf63549c62fc1f8d4476030e5c606122bbb180c3b5e5fcaaf3d2ba"
+    },
+    {
+      "path": "music-overlay/obj/Debug/net10.0-windows10.0.19041.0/MusicOverlay.GeneratedMSBuildEditorConfig.editorconfig",
+      "bytes": 1556,
+      "sha256": "078f4fe9f3890ed0792ae9bc83f4b352de73bf5187d2051c8ce18c1ec3077e9f"
+    },
+    {
+      "path": "music-overlay/obj/Debug/net10.0-windows10.0.19041.0/MusicOverlay.GlobalUsings.g.cs",
+      "bytes": 305,
+      "sha256": "c95ea51a9e8c77e5367f652ede0c8871e7d6413090add59e1b8dd6805ac37e70"
+    },
+    {
+      "path": "music-overlay/obj/MusicOverlay.csproj.nuget.dgspec.json",
+      "bytes": 22827,
+      "sha256": "b45828596b1c9a10156146bc415db509d6ad07c9ea6503527b207cd4f5539f36"
+    },
+    {
+      "path": "music-overlay/obj/MusicOverlay.csproj.nuget.g.props",
+      "bytes": 1136,
+      "sha256": "cf1a525e7a70e6fe0df87291b412699bd9a1c35f109a3e2abd530127211ccf1c"
+    },
+    {
+      "path": "music-overlay/obj/MusicOverlay.csproj.nuget.g.targets",
+      "bytes": 150,
+      "sha256": "971cc9b535384849b5c661d776cd7a80833a416265e32e8968e06c367368b8b5"
+    },
+    {
+      "path": "music-overlay/obj/project.assets.json",
+      "bytes": 22535,
+      "sha256": "d74c24316fcaad03434a0069c2f065e40fda541c6ba27225db13a583d63a8e89"
+    },
+    {
+      "path": "music-overlay/obj/project.nuget.cache",
+      "bytes": 647,
+      "sha256": "39fb11c9c66e94fa610ea00e5c1f889597137d9ece2e4b641760cf262a5d40d3"
+    },
+    {
+      "path": "music-overlay/Program.cs",
+      "bytes": 62553,
+      "sha256": "21eec23cce6a9a4f975116ae3ea4daa0cfcda941f59175b8faf0464b52627e3b"
+    },
+    {
+      "path": "music-overlay/publish-vasr/Microsoft.Windows.SDK.NET.dll",
+      "bytes": 24877600,
+      "sha256": "0ec371d93798852e36461c8adddbeadce0f963a04752f0b64e54fe19c1c834a7"
+    },
+    {
+      "path": "music-overlay/publish-vasr/MusicOverlay.deps.json",
+      "bytes": 1090,
+      "sha256": "c9cc6f61c5a42ccb6b7e8dcdc89c449f0019252442451a75cce098842bf6b4f8"
+    },
+    {
+      "path": "music-overlay/publish-vasr/MusicOverlay.dll",
+      "bytes": 164352,
+      "sha256": "b33a7b7cf749e2337bae5d76de7b0510bdf85350d796b66e201a2f9bc3087849"
+    },
+    {
+      "path": "music-overlay/publish-vasr/MusicOverlay.exe",
+      "bytes": 162304,
+      "sha256": "5a6cee2cc04f74a995ae667d397cba0daf8680bd94eb689d1cfeec6793451b3a"
+    },
+    {
+      "path": "music-overlay/publish-vasr/MusicOverlay.runtimeconfig.json",
+      "bytes": 519,
+      "sha256": "96bc2946dff8790400d652ec7f8de7bb043e954980d59470c112788b68a1fbd3"
+    },
+    {
+      "path": "music-overlay/publish-vasr/WinRT.Runtime.dll",
+      "bytes": 528944,
+      "sha256": "bcf3a14e8712a90837fc5c0d8c8a24696af2bd7f74e9767597ec81ededfb23db"
+    },
+    {
+      "path": "music-overlay/README.md",
+      "bytes": 1337,
+      "sha256": "c5f6ddb130d13877ba2e3106b3f5c79d6dd67dccc32d1f546ae5838a916b97ac"
+    },
+    {
+      "path": "music-overlay/SpotifyApi.cs",
+      "bytes": 22982,
+      "sha256": "bca6a5f9ef00f1a48e3d4be03bbaa50af5f95cdac45bef42d1c28ded02e64aa0"
+    },
+    {
+      "path": "music-overlay/SpotifyChecks.cs",
+      "bytes": 10465,
+      "sha256": "700a22990b2fdbd6d61bead4483b13565d2fc7ffd59f6e2592970a66fcd282f4"
+    },
+    {
+      "path": "music-overlay/SpotifyUi.cs",
+      "bytes": 18362,
+      "sha256": "b3b5cb603ae5434e5e5d7f738851e3b55c5a9f7958241c6ed8d664a63f6fc1bb"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3728,
+      "sha256": "f7abd78634c5fee2d46c41a2b40f0780e7eb0f3f0bb7eeb45496030b7ca98793"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "bytes": 42,
+      "sha256": "080c3cdff22f819bf1d68e78c2141dfe139c68337974a5afd0ea1987841c5530"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 88,
+      "sha256": "b4442a1dbca6e8a7818b9cb80fcdde50c05e9b54f2999be0210980535dca9994"
+    },
+    {
+      "path": "tests/smoke_music_controls.py",
+      "bytes": 1765,
+      "sha256": "b87adde1a9ff19db03457713b9b251b43a469f20930a8e594493695ffb5f5c5f"
+    },
+    {
+      "path": "tests/smoke_ui.py",
+      "bytes": 14690,
+      "sha256": "c12668505dc21297cb87d2902de270fed92e3e38ab032206a0f1c34e4cee89fe"
+    },
+    {
+      "path": "tests/test_agent_assets.py",
+      "bytes": 1154,
+      "sha256": "ab057ba46c5b9de7f111112180418a00f0e23f61b6562aa498915f7af77b67a5"
+    },
+    {
+      "path": "tests/test_color.py",
+      "bytes": 3469,
+      "sha256": "3ef9a7b7538543714de2d02904ada9d6aecdcc42af68e647f864ac74c4a51acf"
+    },
+    {
+      "path": "tests/test_desktop_color.py",
+      "bytes": 3821,
+      "sha256": "6f560072d646c95b289584c85ffd92bf274c533e8c90622ea8eea715980c7ab9"
+    },
+    {
+      "path": "tests/test_instalock.py",
+      "bytes": 11766,
+      "sha256": "811044b1421475b5221bf1e256374884c83c861c8783cfa95df11e4644be5434"
+    },
+    {
+      "path": "tests/test_instalock_controller.py",
+      "bytes": 9715,
+      "sha256": "fc0cc6c5cd1ed1df3456c5e58b3f1e9e94bd25d324cd77ca64759370535bbe97"
+    },
+    {
+      "path": "tests/test_main.py",
+      "bytes": 1843,
+      "sha256": "fb422383642cc1ba2e83660f719d0d21775c95f69b5f8bc22e831d38c83d3a7f"
+    },
+    {
+      "path": "tests/test_music_overlay.py",
+      "bytes": 8765,
+      "sha256": "3a9caee4c88b08cb4749bbcc028ef898cb445d74565d73def57be16d3be7e07b"
+    },
+    {
+      "path": "tests/test_optimizer.py",
+      "bytes": 2968,
+      "sha256": "88eec93825437021814c2f37d3369c71141261101e4e78c7300014225ba60a78"
+    },
+    {
+      "path": "tests/test_regressions.py",
+      "bytes": 3648,
+      "sha256": "3497efb0e88334f4a41505df7cd1bc96fa35174ae6427eb8eb8c0efa6bd51e22"
+    },
+    {
+      "path": "tests/test_watcher.py",
+      "bytes": 4349,
+      "sha256": "df3c81b98c13475b8fd8fa956053e2824f1f4ef33026abc6270d38d28c322ce3"
+    },
+    {
+      "path": "ui/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ui/app.py",
+      "bytes": 7429,
+      "sha256": "24a804727be8e1b3bc2b34476959b2ea462487edaec6643dab5f1827f7dfc60d"
+    },
+    {
+      "path": "ui/console_panel.py",
+      "bytes": 36862,
+      "sha256": "0ba1dfa29134043abcfa64e2b1e5daab820cda21d4f9b9e1041ce17f642b2a58"
+    },
+    {
+      "path": "ui/instalock_overlay.py",
+      "bytes": 9554,
+      "sha256": "ded01445d008bfb22879597e9d60fe6d73b1d17a3a7a2393b35d93517506ed90"
+    },
+    {
+      "path": "ui/instalock_panel.py",
+      "bytes": 12408,
+      "sha256": "ca2b70dba0c8ea478af504c5cff8be6615850f857d0bc10af7149f71e02209d2"
+    },
+    {
+      "path": "ui/left_panel.py",
+      "bytes": 15507,
+      "sha256": "c76fd2d1127f622c25d7fbf2d84a7ab6250ca4958c441d2f5e923fa5f68b6aac"
+    },
+    {
+      "path": "ui/osd.py",
+      "bytes": 4297,
+      "sha256": "b09c1338f1dd1795133e3c6e1c8a2350eb2a3befc23e1bf9d406ef769ae1ed48"
+    },
+    {
+      "path": "VASR_Driver.exe",
+      "bytes": 33375492,
+      "sha256": "641dbd3758b3c0cd1c646622000b246314f7342a8a37d91ab1ac97af987324af"
+    },
+    {
+      "path": "VASR_Driver.spec",
+      "bytes": 1081,
+      "sha256": "fb713f6373ad5a1e018d2b37a81ce0d3acfc79bdff4c48066c747846b5e1d3da"
+    },
+    {
+      "path": "vasr_icon.ico",
+      "bytes": 25253,
+      "sha256": "217a0b37178c3fde9468d70d4a3c53f02ba6fa7704035c21e81d72411bf73cd1"
+    }
+  ]
+}
