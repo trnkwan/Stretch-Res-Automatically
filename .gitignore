@@ -399,3 +399,16 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+__pycache__/
+*.py[cod]
+.venv/
+.work/
+.verification/
+VASR_Driver.exe
+music-overlay/bin/
+music-overlay/obj/
+music-overlay/.packages/
+music-overlay/publish-vasr/
+dist-*/
+.env*
+.vscode/
