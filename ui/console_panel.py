@@ -631,7 +631,7 @@ class ConsolePanel(ctk.CTkFrame):
             return
         curr_w = user32.GetSystemMetrics(0)
         curr_h = user32.GetSystemMetrics(1)
-        match_str = self.left_panel.profiles.get("MATCH_RES", "1080x1080").split(" ")[0]
+        match_str = self.left_panel.match_resolution.split(" ")[0]
         try:
             mw, mh = map(int, match_str.split("x"))
         except Exception:

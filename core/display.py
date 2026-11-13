@@ -53,7 +53,7 @@ def get_current_resolution():
         raise OSError("Failed to read current display resolution")
     return devmode.dmPelsWidth, devmode.dmPelsHeight
 
-def set_windows_resolution(width: int, height: int):
+def set_windows_resolution(width: int, height: int, *, temporary=False):
     """Thay đổi độ phân giải màn hình Desktop qua ChangeDisplaySettingsExW."""
     devmode = DEVMODEW()
     devmode.dmSize = ctypes.sizeof(DEVMODEW)
@@ -64,7 +64,7 @@ def set_windows_resolution(width: int, height: int):
     devmode.dmPelsHeight = height
     devmode.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT
 
-    ret = user32.ChangeDisplaySettingsExW(None, ctypes.byref(devmode), None, CDS_UPDATEREGISTRY, None)
+    ret = user32.ChangeDisplaySettingsExW(None, ctypes.byref(devmode), None, 0 if temporary else CDS_UPDATEREGISTRY, None)
     if ret == DISP_CHANGE_SUCCESSFUL:
         return True, f"Display resolution updated to {width}x{height}."
     return False, f"Display mode switch failed with code {ret}."
@@ -85,3 +85,14 @@ def get_supported_resolutions():
     # Sắp xếp từ bé đến lớn theo chiều rộng
     sorted_modes = sorted(list(modes), key=lambda x: (x[0], x[1]))
     return [f"{w}x{h}" for w, h in sorted_modes]
+
+
+
+def check_presets(profiles, modes):
+    supported = set(modes)
+    missing = {}
+    for tag, label in profiles.items():
+        mode = label.partition(" ")[0]
+        if mode not in supported:
+            missing[tag] = mode
+    return missing

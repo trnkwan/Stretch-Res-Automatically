@@ -1,11 +1,13 @@
 import ctypes
 import threading
 import time
+import tkinter as tk
+from tkinter import messagebox, ttk
 import customtkinter as ctk
 from ui.appearance import apply_saved_theme
 import psutil
 from ui.osd import OSDOverlay
-from core.display import set_windows_resolution, get_supported_resolutions
+from core.display import check_presets, get_current_resolution, get_supported_resolutions, set_windows_resolution
 from core.optimizer import set_ultimate_power_plan, apply_process_tuning
 from core.config import load_config, save_config
 
@@ -21,6 +23,8 @@ class LeftPanel(ctk.CTkFrame):
         # Load cấu hình đã lưu từ file JSON
         self.config_data = self.load_config()
         self.profiles = {}
+        self.temporary_match = None
+        self.res_trial = False
 
         # ------------------ 1. ASCII LOGO ------------------
         title_box = ctk.CTkFrame(self, fg_color="transparent")
@@ -79,6 +83,13 @@ class LeftPanel(ctk.CTkFrame):
         self.create_action_btn(btn_row, "RETURN NATIVE", lambda: self.apply_profile_res("NATIVE_DESKTOP"))
         self.create_action_btn(btn_row, "TUNE GAME", self.action_tune)
         self.create_action_btn(btn_row, "MAX CLOCK", self.action_power)
+        check_row = ctk.CTkFrame(sec_res, fg_color="transparent")
+        check_row.pack(fill="x", pady=(4, 0))
+        self.create_action_btn(check_row, "CHECK RES", self.open_res_check)
+        self.res_check_label = ctk.CTkLabel(sec_res, text="", font=("Consolas", 11),
+                                           text_color="#e4e4e7")
+        self.res_check_label.pack(anchor="w")
+        self.after_idle(self.refresh_res_check, True)
 
         music_row = ctk.CTkFrame(sec_act, fg_color="transparent")
         music_row.pack(fill="x", pady=(6, 0))
@@ -202,6 +213,9 @@ class LeftPanel(ctk.CTkFrame):
             self.profiles[tag] = chosen
             if self.save_config():
                 self.config_data[tag] = chosen
+                if tag == "MATCH_RES" and chosen != current:
+                    self.temporary_match = None
+                self.refresh_res_check()
                 if chosen != current:
                     previous = current
                 self.log(f"[*] PROFILE_{tag}: Saved & mapped to {chosen}")
@@ -273,8 +287,99 @@ class LeftPanel(ctk.CTkFrame):
         btn.pack(side="left", fill="x", expand=True, padx=3)
 
     # --- Callbacks ---
+    @property
+    def match_resolution(self):
+        return self.temporary_match or self.profiles.get("MATCH_RES", "1920x1080")
+
+    def refresh_res_check(self, notify=False):
+        try:
+            current = "x".join(map(str, get_current_resolution()))
+            modes = get_supported_resolutions()
+            if not modes:
+                raise OSError("No display modes returned")
+        except OSError as exc:
+            self.res_check_label.configure(text="RES // Cannot read display modes")
+            if notify:
+                self.log(f"[-] CHECK RES: {exc}")
+            return [], {}
+        effective = {**self.profiles, "MATCH_RES": self.match_resolution}
+        missing = check_presets(effective, modes)
+        status = ", ".join(missing) + " unavailable" if missing else "Presets available"
+        self.res_check_label.configure(text=f"RES // {status}")
+        if missing and notify:
+            detail = "\n".join(f"{tag}: {mode}" for tag, mode in missing.items())
+            messagebox.showwarning("VASR // CHECK RES", detail, parent=self.winfo_toplevel())
+        return modes, {"missing": missing, "current": current}
+
+    def open_res_check(self):
+        modes, report = self.refresh_res_check()
+        if not modes:
+            return
+        dialog = tk.Toplevel(self)
+        dialog.title("VASR // CHECK RES")
+        dialog.transient(self.winfo_toplevel())
+        dialog.resizable(False, False)
+        match = self.match_resolution.partition(" ")[0]
+        summary = [f"Current: {report['current']}"]
+        for tag, value in self.profiles.items():
+            mode = (self.match_resolution if tag == "MATCH_RES" else value).partition(" ")[0]
+            summary.append(f"{tag}: {mode} ({'unavailable' if tag in report['missing'] else 'available'})")
+        ttk.Label(dialog, text="\n".join(summary), padding=12).pack(anchor="w")
+        selection = ttk.Combobox(dialog, values=modes, state="readonly")
+        selection.set(match if match in modes else report["current"] if report["current"] in modes else modes[-1])
+        selection.pack(fill="x", padx=12)
+        ttk.Label(dialog, text="Alternate match mode lasts until VASR exits.", padding=8).pack()
+        ttk.Button(dialog, text="Try resolution",
+                   command=lambda: self.try_resolution(dialog, selection.get())).pack(pady=(0, 12))
+
+    def try_resolution(self, parent, mode):
+        if self.res_trial or mode not in get_supported_resolutions():
+            return
+        try:
+            original = get_current_resolution()
+        except OSError as exc:
+            messagebox.showerror("VASR // CHECK RES", str(exc), parent=parent)
+            return
+        target = tuple(map(int, mode.split("x")))
+        self.res_trial = True
+        changed = keep = False
+        try:
+            changed, detail = set_windows_resolution(*target, temporary=True)
+            if not changed or get_current_resolution() != target:
+                raise OSError(detail if not changed else "Display readback differs from requested mode.")
+            confirm = tk.Toplevel(parent)
+            confirm.title("VASR // CONFIRM RESOLUTION")
+            confirm.transient(parent)
+            ttk.Label(confirm, text=f"Keep {mode}? Reverting in 10 seconds.", padding=12).pack()
+
+            def accept():
+                nonlocal keep
+                keep = True
+                confirm.destroy()
+
+            ttk.Button(confirm, text="Keep", command=accept).pack(side="left", padx=8, pady=8)
+            ttk.Button(confirm, text="Revert", command=confirm.destroy).pack(side="right", padx=8, pady=8)
+            confirm.after(10000, confirm.destroy)
+            confirm.grab_set()
+            confirm.wait_window()
+            if keep:
+                self.temporary_match = mode if mode != self.profiles["MATCH_RES"].partition(" ")[0] else None
+        except (OSError, tk.TclError) as exc:
+            self.log(f"[-] CHECK RES: {exc}")
+        finally:
+            if changed and not keep:
+                restored, detail = set_windows_resolution(*original, temporary=True)
+                if not restored:
+                    self.log(f"[-] CHECK RES rollback: {detail}")
+            self.res_trial = False
+        if parent.winfo_exists():
+            parent.destroy()
+        self.refresh_res_check()
+        if self.resolution_callback:
+            self.resolution_callback("MATCH_RES" if keep else "CURRENT")
+
     def apply_profile_res(self, tag):
-        res_str = self.profiles.get(tag, "1920x1080")
+        res_str = self.match_resolution if tag == "MATCH_RES" else self.profiles.get(tag, "1920x1080")
         try:
             clean_res = res_str.split(" ")[0]
             w, h = map(int, clean_res.split("x"))
@@ -283,6 +388,9 @@ class LeftPanel(ctk.CTkFrame):
             self.log(f"[-] ERROR parsing resolution '{res_str}': {e}")
 
     def apply_res(self, w, h, tag):
+        if getattr(self, "res_trial", False):
+            self.after(250, self.apply_res, w, h, tag)
+            return
         curr_w = user32.GetSystemMetrics(0)
         curr_h = user32.GetSystemMetrics(1)
         
@@ -293,7 +401,10 @@ class LeftPanel(ctk.CTkFrame):
                 self.resolution_callback(tag)
             return
 
-        ok, msg = set_windows_resolution(w, h)
+        if tag == "MATCH_RES" and getattr(self, "temporary_match", None):
+            ok, msg = set_windows_resolution(w, h, temporary=True)
+        else:
+            ok, msg = set_windows_resolution(w, h)
         root_window = self.winfo_toplevel()
         
         # Đặt tên nhãn hiển thị trên OSD theo từng chế độ cho ngầu
