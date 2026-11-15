@@ -1,12 +1,13 @@
 """Account dialog. A successful login always writes a new backup."""
 import json
 from concurrent.futures import ThreadPoolExecutor
-from tkinter import messagebox, ttk
+from tkinter import messagebox
 
 import customtkinter as ctk
 
 from core import cloud_settings
 from core.config import CONFIG_FILE, load_config, save_config
+from ui.appearance import apply_saved_theme, apply_title_bar
 
 
 def open_account(root):
@@ -14,16 +15,26 @@ def open_account(root):
     if existing is not None and existing.winfo_exists():
         existing.lift()
         return
-    dialog = root.account_window = ctk.CTkToplevel(root)
+    dialog = root.account_window = ctk.CTkToplevel(root, fg_color="#111111")
     dialog.title("VASR // ACCOUNT")
     dialog.transient(root)
+    dialog.resizable(False, False)
     executor = ThreadPoolExecutor(max_workers=1)
     token = None
-    backups = []
+    backups = {}
     busy = False
-    status = ctk.CTkLabel(dialog, text="Sign in to back up your current settings.")
+    font = ("Consolas", 12)
+    status = ctk.CTkLabel(dialog, text="Sign in to back up your current settings.",
+                          font=font, text_color="#e4e4e7", wraplength=360)
     status.pack(padx=16, pady=10)
-    chooser = ttk.Combobox(dialog, width=44, state="readonly")
+    chooser = ctk.CTkOptionMenu(
+        dialog, width=360, values=[], state="disabled", corner_radius=0,
+        font=font, dropdown_font=font, fg_color="#18181b", text_color="#e4e4e7",
+        text_color_disabled="#71717a", button_color="#27272a", button_hover_color="#333333",
+        dropdown_fg_color="#18181b", dropdown_hover_color="#27272a",
+        dropdown_text_color="#e4e4e7",
+    )
+    chooser.set("No backups")
     chooser.pack(padx=16, pady=6)
     buttons = []
 
@@ -35,8 +46,7 @@ def open_account(root):
     def run(work, done):
         nonlocal busy
         busy = True
-        for button in buttons:
-            button.configure(state="disabled")
+        update_controls()
         status.configure(text="Working…")
         task = executor.submit(work)
 
@@ -57,15 +67,13 @@ def open_account(root):
     def update_controls():
         for button, enabled in zip(buttons, (not token, bool(token), bool(backups), bool(token))):
             button.configure(state="normal" if enabled and not busy else "disabled")
+        chooser.configure(state="normal" if backups and not busy else "disabled")
 
     def show_backups(items):
         nonlocal backups
-        backups = items
-        chooser.configure(values=[f"{item['createdTime']} · {item['id'][-6:]}" for item in items])
-        if items:
-            chooser.current(0)
-        else:
-            chooser.set("")
+        backups = {f"{item['createdTime']} · {item['id']}": item["id"] for item in items}
+        chooser.configure(values=list(backups))
+        chooser.set(next(iter(backups), "No backups"))
 
     def login():
         def work():
@@ -97,8 +105,8 @@ def open_account(root):
         run(work, loaded)
 
     def restore():
-        selected = chooser.current()
-        if selected < 0 or not messagebox.askyesno("VASR", "Restore these settings on this PC?", parent=dialog):
+        file_id = backups.get(chooser.get())
+        if not file_id or not messagebox.askyesno("VASR", "Restore these settings on this PC?", parent=dialog):
             return
         file_id = backups[selected]["id"]
 
@@ -118,8 +126,14 @@ def open_account(root):
 
     for label, command in (("Sign in with Google", login), ("Back up now", save),
                            ("Restore selected", restore), ("Sign out", logout)):
-        button = ctk.CTkButton(dialog, text=label, command=command, corner_radius=0)
+        button = ctk.CTkButton(dialog, text=f"[ {label.upper()} ]", command=command,
+                               corner_radius=0, font=font, height=30, fg_color="#000000",
+                               hover_color="#18181b", text_color="#00f0ff",
+                               text_color_disabled="#71717a", border_width=1, border_color="#3f3f46")
         button.pack(fill="x", padx=16, pady=4)
         buttons.append(button)
     dialog.protocol("WM_DELETE_WINDOW", close)
     update_controls()
+
+    apply_saved_theme(dialog)
+    apply_title_bar(dialog, root.vasr_theme["mode"])

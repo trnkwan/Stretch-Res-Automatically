@@ -31,6 +31,7 @@ OPTIONS = (
     "button_hover_color", "bg", "fg", "activebackground", "activeforeground",
     "insertbackground", "disabledforeground", "text_color_disabled", "progress_color",
     "placeholder_text_color", "scrollbar_button_color", "scrollbar_button_hover_color",
+    "dropdown_fg_color", "dropdown_hover_color", "dropdown_text_color",
 )
 
 
