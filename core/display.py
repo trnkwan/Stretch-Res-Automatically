@@ -96,3 +96,27 @@ def check_presets(profiles, modes):
         if mode not in supported:
             missing[tag] = mode
     return missing
+
+
+
+class DISPLAY_DEVICEW(ctypes.Structure):
+    _fields_ = [
+        ("cb", ctypes.c_ulong),
+        ("DeviceName", ctypes.c_wchar * 32),
+        ("DeviceString", ctypes.c_wchar * 128),
+        ("StateFlags", ctypes.c_ulong),
+        ("DeviceID", ctypes.c_wchar * 128),
+        ("DeviceKey", ctypes.c_wchar * 128),
+    ]
+
+
+def get_primary_display_adapter():
+    device = DISPLAY_DEVICEW()
+    index = 0
+    while True:
+        device.cb = ctypes.sizeof(device)
+        if not user32.EnumDisplayDevicesW(None, index, ctypes.byref(device), 0):
+            return None
+        if device.StateFlags & 4:  # DISPLAY_DEVICE_PRIMARY_DEVICE
+            return device.DeviceString or None
+        index += 1

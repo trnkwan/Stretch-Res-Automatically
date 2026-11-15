@@ -30,3 +30,17 @@ class TrialTests(unittest.TestCase):
         ])
         self.assertIsNone(panel.temporary_match)
         self.assertFalse(panel.res_trial)
+from unittest.mock import patch
+
+from core.display import get_primary_display_adapter
+
+
+class AdapterTests(unittest.TestCase):
+    def test_skips_secondary_adapter(self):
+        def enumerate_device(_name, index, pointer, _flags):
+            pointer._obj.DeviceString = ("Secondary", "Microsoft Basic Display Adapter")[index]
+            pointer._obj.StateFlags = (0, 4)[index]
+            return True
+
+        with patch("core.display.user32.EnumDisplayDevicesW", side_effect=enumerate_device):
+            self.assertEqual(get_primary_display_adapter(), "Microsoft Basic Display Adapter")

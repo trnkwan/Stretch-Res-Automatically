@@ -7,7 +7,7 @@ import customtkinter as ctk
 from ui.appearance import apply_saved_theme
 import psutil
 from ui.osd import OSDOverlay
-from core.display import check_presets, get_current_resolution, get_supported_resolutions, set_windows_resolution
+from core.display import check_presets, get_current_resolution, get_primary_display_adapter, get_supported_resolutions, set_windows_resolution
 from core.optimizer import set_ultimate_power_plan, apply_process_tuning
 from core.config import load_config, save_config
 
@@ -306,10 +306,15 @@ class LeftPanel(ctk.CTkFrame):
         missing = check_presets(effective, modes)
         status = ", ".join(missing) + " unavailable" if missing else "Presets available"
         self.res_check_label.configure(text=f"RES // {status}")
-        if missing and notify:
-            detail = "\n".join(f"{tag}: {mode}" for tag, mode in missing.items())
-            messagebox.showwarning("VASR // CHECK RES", detail, parent=self.winfo_toplevel())
-        return modes, {"missing": missing, "current": current}
+        adapter = get_primary_display_adapter()
+        driver_warning = bool(adapter and "basic display adapter" in adapter.casefold())
+        warnings = [f"{tag}: {mode}" for tag, mode in missing.items()]
+        if driver_warning:
+            warnings.append("Windows is using Microsoft Basic Display Adapter. Check the GPU vendor driver.")
+        if notify and warnings:
+            messagebox.showwarning("VASR // CHECK RES", "\n".join(warnings), parent=self.winfo_toplevel())
+        return modes, {"missing": missing, "current": current, "adapter": adapter,
+                       "driver_warning": driver_warning}
 
     def open_res_check(self):
         modes, report = self.refresh_res_check()
@@ -321,6 +326,9 @@ class LeftPanel(ctk.CTkFrame):
         dialog.resizable(False, False)
         match = self.match_resolution.partition(" ")[0]
         summary = [f"Current: {report['current']}"]
+        summary.append(f"Display adapter: {report['adapter'] or 'Unknown'}")
+        if report["driver_warning"]:
+            summary.append("Check the GPU vendor driver before trying custom modes.")
         for tag, value in self.profiles.items():
             mode = (self.match_resolution if tag == "MATCH_RES" else value).partition(" ")[0]
             summary.append(f"{tag}: {mode} ({'unavailable' if tag in report['missing'] else 'available'})")
