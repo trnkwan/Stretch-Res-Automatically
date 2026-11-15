@@ -14,6 +14,7 @@ from ui.instalock_panel import InstalockPanel
 from core.instalock_controller import InstalockController
 from ui.instalock_overlay import InstalockOverlayManager, is_picker_hotkey
 from ui.log_overlay import HOTKEY, LogOverlay
+from ui.account import open_account
 from ui.appearance import CliWallpaper, apply_saved_theme, open_customize
 
 user32 = ctypes.windll.user32
@@ -107,21 +108,28 @@ class ConsolePanel(ctk.CTkFrame):
         ctk.CTkLabel(self.top_bar, text="root@sr:~#", font=ctk.CTkFont(family="Consolas", size=15, weight="bold"), text_color="#ff2a2a").pack(side="left", padx=6)
 
         self.btn_tab_cli = ctk.CTkButton(
-            self.top_bar, text=">_ CLI", width=80, height=40, corner_radius=0,
+            self.top_bar, text=">_ CLI", width=64, height=40, corner_radius=0,
             font=ctk.CTkFont(family="Consolas", size=16, weight="bold"),
             command=lambda: self.switch_dock_tab("cli")
         )
         self.btn_tab_cli.pack(side="left", fill="x", expand=True, padx=3, pady=4)
 
         self.btn_tab_tuning = ctk.CTkButton(
-            self.top_bar, text="⚙ TUNING", width=95, height=40, corner_radius=0,
+            self.top_bar, text="⚙ TUNING", width=86, height=40, corner_radius=0,
             font=ctk.CTkFont(family="Consolas", size=16, weight="bold"),
             command=lambda: self.switch_dock_tab("tuning")
         )
         self.btn_tab_tuning.pack(side="left", fill="x", expand=True, padx=3, pady=4)
 
+        ctk.CTkButton(
+            self.top_bar, text="ACCOUNT", width=76, height=40, corner_radius=0,
+            font=("Consolas", 14, "bold"), fg_color="transparent",
+            hover_color="#333333", text_color="#00f0ff",
+            command=lambda: open_account(self._root()),
+        ).pack(side="left", fill="x", expand=True, padx=3, pady=4)
+
         self.btn_tab_color = ctk.CTkButton(
-            self.top_bar, text="◐ COLOR", width=80, height=40, corner_radius=0,
+            self.top_bar, text="◐ COLOR", width=74, height=40, corner_radius=0,
             font=ctk.CTkFont(family="Consolas", size=16, weight="bold"),
             command=lambda: self.switch_dock_tab("color")
         )
@@ -504,9 +512,6 @@ class ConsolePanel(ctk.CTkFrame):
             parent, "CONSOLE HOTKEY", lambda: self.start_listen_hotkey(console=True),
         )
         self.update_console_hotkey_label()
-        from ui.account import open_account
-        ctk.CTkButton(parent, text="[ ACCOUNT ]", fg_color="#111111", text_color="#00f0ff",
-                      corner_radius=0, command=lambda: open_account(self._root())).pack(pady=4)
         ctk.CTkButton(parent, text="[ CUSTOMIZE ]", fg_color="#111111", text_color="#00f0ff",
                       corner_radius=0, command=lambda: open_customize(self._root())).pack(pady=4)
 
