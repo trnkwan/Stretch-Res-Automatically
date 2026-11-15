@@ -7,18 +7,14 @@ import customtkinter as ctk
 
 from core import cloud_settings
 from core.config import CONFIG_FILE, load_config, save_config
-from ui.appearance import apply_saved_theme, apply_title_bar
 
 
-def open_account(root):
-    existing = getattr(root, "account_window", None)
-    if existing is not None and existing.winfo_exists():
-        existing.lift()
-        return
-    dialog = root.account_window = ctk.CTkToplevel(root, fg_color="#111111")
-    dialog.title("VASR // ACCOUNT")
-    dialog.transient(root)
-    dialog.resizable(False, False)
+def build_account_panel(panel):
+    ctk.CTkLabel(panel, text="ACCOUNT // GOOGLE SETTINGS", font=("Consolas", 14, "bold"),
+                 text_color="#00f0ff", anchor="w").pack(fill="x", padx=16, pady=(12, 4))
+    dialog = ctk.CTkFrame(panel, fg_color="#000000", border_color="#27272a",
+                          border_width=1, corner_radius=0)
+    dialog.pack(fill="x", padx=8, pady=4)
     executor = ThreadPoolExecutor(max_workers=1)
     token = None
     backups = {}
@@ -37,11 +33,6 @@ def open_account(root):
     chooser.set("No backups")
     chooser.pack(padx=16, pady=6)
     buttons = []
-
-    def close():
-        if not busy:
-            executor.shutdown(wait=False)
-            dialog.destroy()
 
     def run(work, done):
         nonlocal busy
@@ -132,8 +123,5 @@ def open_account(root):
                                text_color_disabled="#71717a", border_width=1, border_color="#3f3f46")
         button.pack(fill="x", padx=16, pady=4)
         buttons.append(button)
-    dialog.protocol("WM_DELETE_WINDOW", close)
+    dialog.bind("<Destroy>", lambda event: executor.shutdown(wait=False, cancel_futures=True))
     update_controls()
-
-    apply_saved_theme(dialog)
-    apply_title_bar(dialog, root.vasr_theme["mode"])

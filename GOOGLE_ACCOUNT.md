@@ -4,4 +4,4 @@ Create a dedicated Google Cloud project, enable the Google Drive API, configure 
 
 Download the Desktop client JSON and place it at `%LOCALAPPDATA%\VASR\google-oauth.json` on each machine. Keep it outside the repository. Open **Account → Sign in with Google**. Login automatically uploads a new copy of your presets, hotkeys and theme to the app's private Drive storage. Wallpaper paths and Spotify credentials stay local.
 
-Choose a backup and click **Restore selected**, then reopen VASR. CHECK RES runs at startup. Closing the account dialog or signing out discards the in-memory session.
+Choose a backup and click **Restore selected**, then reopen VASR. CHECK RES runs at startup. Exiting VASR or signing out discards the in-memory session.

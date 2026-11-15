@@ -14,7 +14,7 @@ from ui.instalock_panel import InstalockPanel
 from core.instalock_controller import InstalockController
 from ui.instalock_overlay import InstalockOverlayManager, is_picker_hotkey
 from ui.log_overlay import HOTKEY, LogOverlay
-from ui.account import open_account
+from ui.account import build_account_panel
 from ui.appearance import CliWallpaper, apply_saved_theme, open_customize
 
 user32 = ctypes.windll.user32
@@ -121,12 +121,12 @@ class ConsolePanel(ctk.CTkFrame):
         )
         self.btn_tab_tuning.pack(side="left", fill="x", expand=True, padx=3, pady=4)
 
-        ctk.CTkButton(
+        self.btn_tab_account = ctk.CTkButton(
             self.top_bar, text="ACCOUNT", width=76, height=40, corner_radius=0,
-            font=("Consolas", 14, "bold"), fg_color="transparent",
-            hover_color="#333333", text_color="#00f0ff",
-            command=lambda: open_account(self._root()),
-        ).pack(side="left", fill="x", expand=True, padx=3, pady=4)
+            font=ctk.CTkFont(family="Consolas", size=16, weight="bold"),
+            command=lambda: self.switch_dock_tab("account"),
+        )
+        self.btn_tab_account.pack(side="left", fill="x", expand=True, padx=3, pady=4)
 
         self.btn_tab_color = ctk.CTkButton(
             self.top_bar, text="◐ COLOR", width=74, height=40, corner_radius=0,
@@ -167,6 +167,9 @@ class ConsolePanel(ctk.CTkFrame):
         # 3. Bảng Tuning + Hotkey Bind
         self.tuning_view = ctk.CTkFrame(self, fg_color="#0d0d0d", corner_radius=0, border_width=1, border_color="#1f1f23")
         self.build_tuning_matrix(self.tuning_view)
+        self.account_view = ctk.CTkFrame(self, fg_color="#0d0d0d", corner_radius=0,
+                                         border_width=1, border_color="#1f1f23")
+        build_account_panel(self.account_view)
 
         self.color_view = ctk.CTkFrame(self, fg_color="#0d0d0d", corner_radius=0,
                                       border_width=1, border_color="#1f1f23")
@@ -729,39 +732,24 @@ class ConsolePanel(ctk.CTkFrame):
 
     def switch_dock_tab(self, tab):
         self.after_idle(apply_saved_theme, self)
-        self.instalock_view.pack_forget()
-        self.btn_tab_instalock.configure(fg_color="transparent", text_color="#71717a", border_width=0)
-        self.color_view.pack_forget()
-        self.btn_tab_color.configure(fg_color="transparent", text_color="#71717a", border_width=0)
-        if tab == "instalock":
-            self.console_box.pack_forget()
-            self.cli_dock.pack_forget()
-            self.tuning_view.pack_forget()
-            self.instalock_view.pack(fill="both", expand=True, padx=4, pady=4)
-            self.btn_tab_cli.configure(fg_color="transparent", text_color="#71717a", border_width=0)
-            self.btn_tab_tuning.configure(fg_color="transparent", text_color="#71717a", border_width=0)
-            self.btn_tab_instalock.configure(fg_color="#000000", text_color="#00f0ff", border_width=1, border_color="#00f0ff")
-        elif tab == "cli":
-            self.tuning_view.pack_forget()
+        views = {
+            "cli": (self.console_box, self.btn_tab_cli),
+            "tuning": (self.tuning_view, self.btn_tab_tuning),
+            "account": (self.account_view, self.btn_tab_account),
+            "color": (self.color_view, self.btn_tab_color),
+            "instalock": (self.instalock_view, self.btn_tab_instalock),
+        }
+        self.cli_dock.pack_forget()
+        for name, (view, button) in views.items():
+            if name == tab:
+                color = "#00C950" if name == "cli" else "#00f0ff"
+                button.configure(fg_color="#000000", text_color=color, border_width=1, border_color=color)
+            else:
+                view.pack_forget()
+                button.configure(fg_color="transparent", text_color="#71717a", border_width=0)
+        if tab == "cli":
             self.cli_dock.pack(side="bottom", fill="x", padx=4, pady=(0, 4))
-            self.console_box.pack(fill="both", expand=True, padx=4, pady=(4, 2))
-            self.btn_tab_cli.configure(fg_color="#000000", text_color="#00C950", border_width=1, border_color="#00C950")
-            self.btn_tab_tuning.configure(fg_color="transparent", text_color="#71717a", border_width=0)
-        elif tab == "tuning":
-            self.console_box.pack_forget()
-            self.cli_dock.pack_forget()
-            self.tuning_view.pack(fill="both", expand=True, padx=4, pady=4)
-            self.btn_tab_tuning.configure(fg_color="#000000", text_color="#00f0ff", border_width=1, border_color="#00f0ff")
-            self.btn_tab_cli.configure(fg_color="transparent", text_color="#71717a", border_width=0)
-        elif tab == "color":
-            self.console_box.pack_forget()
-            self.cli_dock.pack_forget()
-            self.tuning_view.pack_forget()
-            self.color_view.pack(fill="both", expand=True, padx=4, pady=4)
-            self.btn_tab_cli.configure(fg_color="transparent", text_color="#71717a", border_width=0)
-            self.btn_tab_tuning.configure(fg_color="transparent", text_color="#71717a", border_width=0)
-            self.btn_tab_color.configure(fg_color="#000000", text_color="#00f0ff",
-                                         border_width=1, border_color="#00f0ff")
+        views[tab][0].pack(fill="both", expand=True, padx=4, pady=4)
         if tab == "cli":
             self.cmd_entry.focus_set()
 
