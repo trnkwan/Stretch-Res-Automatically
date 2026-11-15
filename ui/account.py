@@ -56,7 +56,7 @@ def open_account(root):
 
     def update_controls():
         for button, enabled in zip(buttons, (not token, bool(token), bool(backups), bool(token))):
-            button.configure(state="normal" if enabled else "disabled")
+            button.configure(state="normal" if enabled and not busy else "disabled")
 
     def show_backups(items):
         nonlocal backups
