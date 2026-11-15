@@ -504,6 +504,9 @@ class ConsolePanel(ctk.CTkFrame):
             parent, "CONSOLE HOTKEY", lambda: self.start_listen_hotkey(console=True),
         )
         self.update_console_hotkey_label()
+        from ui.account import open_account
+        ctk.CTkButton(parent, text="[ ACCOUNT ]", fg_color="#111111", text_color="#00f0ff",
+                      corner_radius=0, command=lambda: open_account(self._root())).pack(pady=4)
         ctk.CTkButton(parent, text="[ CUSTOMIZE ]", fg_color="#111111", text_color="#00f0ff",
                       corner_radius=0, command=lambda: open_customize(self._root())).pack(pady=4)
 
