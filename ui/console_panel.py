@@ -1,4 +1,6 @@
 import os
+from collections import deque
+from time import monotonic
 import re
 import ctypes
 import threading
@@ -183,7 +185,9 @@ class ConsolePanel(ctk.CTkFrame):
             self, fg_color="#000000", border_width=0, corner_radius=0,
             text_color="#00C950", font=ctk.CTkFont(family="Consolas", size=14), wrap="word"
         )
+        self.log_expirations = deque()
         self.console_box.wallpaper = CliWallpaper(self.console_box)
+        self.after(500, self.expire_console_lines)
         self.console_box.pack(fill="both", expand=True, padx=4, pady=(4, 2))
 
         terminal_banner = [
@@ -753,14 +757,30 @@ class ConsolePanel(ctk.CTkFrame):
         if tab == "cli":
             self.cmd_entry.focus_set()
 
+    def expire_console_lines(self):
+        seconds = getattr(self._root(), "vasr_theme", {}).get("cli_auto_clear", 0)
+        lines = 0
+        if seconds in (10, 15):
+            cutoff = monotonic() - seconds
+            while self.log_expirations and self.log_expirations[0][0] <= cutoff:
+                lines += self.log_expirations.popleft()[1]
+        if lines:
+            self.console_box.configure(state="normal")
+            self.console_box.delete("1.0", f"{lines + 1}.0")
+            self.console_box.configure(state="disabled")
+            self.console_box.wallpaper.refresh()
+        self.after(500, self.expire_console_lines)
+
     def write_log(self, text):
         self.console_box.configure(state="normal")
         self.console_box.insert("end", text + "\n")
+        self.log_expirations.append((monotonic(), text.count("\n") + 1))
         self.console_box.see("end")
         self.console_box.configure(state="disabled")
         self.console_box.wallpaper.refresh()
 
     def clear_console(self):
+        self.log_expirations.clear()
         self.console_box.configure(state="normal")
         self.console_box.delete("1.0", "end")
         self.console_box.configure(state="disabled")

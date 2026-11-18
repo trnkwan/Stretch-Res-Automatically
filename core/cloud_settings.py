@@ -38,6 +38,9 @@ def portable_settings(config):
             value = theme.get(key)
             if type(value) is int and minimum <= value <= 100:
                 appearance[key] = value
+        auto_clear = theme.get("cli_auto_clear")
+        if type(auto_clear) is int and auto_clear in (0, 10, 15):
+            appearance["cli_auto_clear"] = auto_clear
         if appearance:
             settings["appearance"] = appearance
     return settings

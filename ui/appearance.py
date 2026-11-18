@@ -10,7 +10,7 @@ from PIL import Image, ImageOps, ImageTk
 
 from core.config import load_config, save_config
 
-DEFAULT = {"mode": "Dark", "background": "#000000", "accent": "#00f0ff", "opacity": 94, "image": "", "panel_opacity": 100}
+DEFAULT = {"mode": "Dark", "background": "#000000", "accent": "#00f0ff", "opacity": 94, "image": "", "panel_opacity": 100, "cli_auto_clear": 0}
 LIGHT = {"background": "#ffffff", "accent": "#006471"}
 LIGHT_TEXT = {
     "#ffffff": "#14171a", "#e4e4e7": "#20252b", "#a1a1aa": "#424a55",
@@ -192,6 +192,9 @@ def load_theme():
     panel_opacity = saved.get("panel_opacity")
     if type(panel_opacity) is int and 0 <= panel_opacity <= 100:
         theme["panel_opacity"] = panel_opacity
+    auto_clear = saved.get("cli_auto_clear")
+    if type(auto_clear) is int and auto_clear in (0, 10, 15):
+        theme["cli_auto_clear"] = auto_clear
     opacity = saved.get("opacity")
     if type(opacity) is int and 75 <= opacity <= 100:
         theme["opacity"] = opacity
@@ -221,6 +224,7 @@ def open_customize(root):
 
     def preview(**changes):
         root.vasr_theme.update(changes)
+        auto_clear.set({0: "Off", 10: "10s", 15: "15s"}[root.vasr_theme["cli_auto_clear"]])
         for key, button in buttons.items():
             button.configure(text=f"{key.title()}  {root.vasr_theme[key]}")
         path = root.vasr_theme["image"]
@@ -318,6 +322,17 @@ def open_customize(root):
                   fg_color="#3f3f46", progress_color="#00f0ff",
                   button_color="#00f0ff", button_hover_color="#67e8f9", corner_radius=0,
                   command=lambda value: preview(opacity=int(value))).pack(fill="x", padx=16)
+    ctk.CTkLabel(dialog, text="CLI auto-clear", font=("Consolas", 12),
+                  text_color="#e4e4e7").pack(pady=(10, 0))
+    auto_clear = ctk.CTkOptionMenu(
+        dialog, values=["Off", "10s", "15s"], corner_radius=0,
+        font=("Consolas", 12), fg_color="#18181b", text_color="#e4e4e7",
+        button_color="#27272a", button_hover_color="#333333",
+        dropdown_fg_color="#18181b", dropdown_text_color="#e4e4e7",
+        dropdown_hover_color="#27272a",
+        command=lambda value: preview(cli_auto_clear={"Off": 0, "10s": 10, "15s": 15}[value]),
+    )
+    auto_clear.pack(fill="x", padx=16, pady=4)
     feedback.pack(padx=16)
     row = ctk.CTkFrame(dialog, fg_color="transparent")
     row.pack(padx=16, pady=(0, 12))
